@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:garibook_test_app/core/utils/app_theme.dart';
+import 'package:garibook_test_app/l10n/app_localizations.dart';
+import 'package:garibook_test_app/modules/home/providers/locale_provider.dart';
+import 'package:garibook_test_app/modules/home/providers/theme_provider.dart';
 import 'package:garibook_test_app/routes/route.dart';
 
 void main() {
@@ -8,17 +11,22 @@ void main() {
 
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currentMode = ref.watch(themeModeProvider);
+    final locale = ref.watch(localeProvider);
+
     return MaterialApp.router(
-      // theme: AppTheme.light,
+      locale: locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: currentMode,
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       routerConfig: router,

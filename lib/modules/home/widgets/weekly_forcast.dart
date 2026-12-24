@@ -15,6 +15,7 @@ class WeeklyForcast extends StatelessWidget {
     final dates = daily?.time ?? [];
     final tempMaxs = daily?.temperature2mMax ?? [];
     final tempMins = daily?.temperature2mMin ?? [];
+    final locale = Localizations.localeOf(context).languageCode;
     return Card(
       elevation: 3,
       margin: const EdgeInsets.all(12),
@@ -27,7 +28,7 @@ class WeeklyForcast extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, i) {
-                final date = DateFormat('EEE').format(DateTime.parse(dates[i]));
+                final date = DateFormat('EEE', locale).format(DateTime.parse(dates[i]));
                 final tempMax = tempMaxs[i];
                 final tempMin = tempMins[i];
                 return Container(

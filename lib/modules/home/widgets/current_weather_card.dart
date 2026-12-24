@@ -27,9 +27,9 @@ class CurrentWeatherCard extends ConsumerWidget {
     final currentTime = time.add(
       Duration(seconds: currentWeather.utcOffsetSeconds ?? 0)
     );
-
+    String locale = Localizations.localeOf(context).languageCode;
     final todayHighTemp = daily?.temperature2mMax?.firstOrNull;
-    final todayLowTemp = daily?..temperature2mMin?.firstOrNull;
+    final todayLowTemp = daily?.temperature2mMin?.firstOrNull;
     final tempUnit = currentWeather.currentUnits?.temperature2m;
     final windUnit = currentWeather.currentUnits?.windSpeed10m;
 
@@ -40,15 +40,16 @@ class CurrentWeatherCard extends ConsumerWidget {
           Text(
             locationName.when(
               data: (name) => name,
-              loading: () => 'Locating...',
-              error: (_, _) => 'Unknown location',
+              loading: () => '...',
+              error: (_, _) => '---',
             ),
             textAlign: TextAlign.center,
             
           ),
           const SizedBox(height: 4),
-          Text(DateFormat('EEEE, d MMMM yyyy').format(currentTime),),
-          Text(DateFormat('h:mm a').format(currentTime),),
+          Text(DateFormat('d MMMM yyyy', locale).format(currentTime),),
+          Text(DateFormat.EEEE(locale).format(currentTime)),
+          Text(DateFormat('h:mm a', locale).format(currentTime),),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,

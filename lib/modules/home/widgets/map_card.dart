@@ -1,6 +1,9 @@
 
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:garibook_test_app/core/utils/app_theme.dart';
+import 'package:garibook_test_app/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -16,6 +19,7 @@ class MapCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       // color: Colors.white.withValues(alpha: 0.08),
       color: context.color.surface,
@@ -56,12 +60,12 @@ class MapCard extends StatelessWidget {
                   zoomGesturesEnabled: false,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 20),
               Row(
                 children: [
                   Expanded(
                     child: Text(
-                'Tap to explore location',
+                l10n.exploreWorld,
                 style: TextStyle(
                   color: context.color.primary,
                   fontSize: 16,

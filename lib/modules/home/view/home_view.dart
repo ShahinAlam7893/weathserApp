@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:garibook_test_app/core/data/current_model.dart';
 import 'package:garibook_test_app/core/utils/app_theme.dart';
+import 'package:garibook_test_app/l10n/app_localizations.dart';
+import 'package:garibook_test_app/modules/home/providers/locale_provider.dart';
+import 'package:garibook_test_app/modules/home/providers/theme_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/weather_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/weekly_weather_provider.dart';
 import 'package:garibook_test_app/modules/home/widgets/current_weather_card.dart';
@@ -41,9 +44,48 @@ class HomeView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final weather = ref.watch(weatherProvider);
+    final l10n = AppLocalizations.of(context)!;
+    final themeMode = ref.watch(themeModeProvider);
+    final isDark =
+      themeMode == ThemeMode.dark ||
+      (themeMode == ThemeMode.system &&
+        MediaQuery.platformBrightnessOf(context) == Brightness.dark);
+        
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      appBar: AppBar(
+        actions: [
+          IconButton(
+            icon: Text(
+              ref.watch(localeProvider).languageCode.toUpperCase(),
+              style: const TextStyle(
+                fontSize: 16,
+              ),
+            ),
+            tooltip: 'Switch Language',
+            onPressed: () {
+              final currentLocale = ref.read(localeProvider);
+
+              final newLocale = currentLocale.languageCode == 'en'
+                  ? const Locale('bn')
+                  : const Locale('en');
+
+              ref.read(localeProvider.notifier).state = newLocale;
+            },
+          ),
+          IconButton(
+            onPressed: () {
+              print("theme button pressed");
+              ref.read(themeModeProvider.notifier).toggleTheme();
+            },
+            icon: Icon(
+              isDark ? Icons.sunny : Icons.nightlight,
+              color: context.color.primary,
+            ),
+          ),
+        ],
+      ),
 
       body: SizedBox(
         width: double.infinity,
@@ -80,7 +122,7 @@ class HomeView extends ConsumerWidget {
                   // Hourly Forecast
                   _sectionHeader(
                     context,
-                    'Hourly Update',
+                    l10n.hourlyUpdate,
                     Icons.access_time_rounded,
                   ),
 
@@ -93,7 +135,7 @@ class HomeView extends ConsumerWidget {
                   // Weekly Forecast
                   _sectionHeader(
                     context,
-                    'Weekly Update',
+                    l10n.weeklyUpdate,
                     Icons.calendar_month_rounded,
                   ),
 
