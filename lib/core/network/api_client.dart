@@ -69,8 +69,6 @@ class ApiClient {
       throw Exception('weekly Weather API Error: ${e.message}');
     }
   }
-
-
 }
 
 
