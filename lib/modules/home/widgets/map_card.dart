@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:garibook_test_app/core/utils/app_theme.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -16,8 +17,9 @@ class MapCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Colors.white.withValues(alpha: 0.08),
-      elevation: 0,
+      // color: Colors.white.withValues(alpha: 0.08),
+      color: context.color.surface,
+      elevation: 3,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(
@@ -59,29 +61,22 @@ class MapCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
+                'Tap to explore location',
+                style: TextStyle(
+                  color: context.color.primary,
+                  fontSize: 16,
+                ),
+              ),
                   ),
-                  const Icon(
+                   Icon(
                     Icons.arrow_forward_ios_rounded,
-                    color: Colors.white,
+                    color: context.color.primary,
                     size: 16,
                   ),
                 ],
               ),
               const SizedBox(height: 4),
-              Text(
-                'Tap to explore location',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 12,
-                ),
-              ),
+              
             ],
           ),
         ),

@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:garibook_test_app/core/data/current_model.dart';
 import 'package:garibook_test_app/core/utils/app_colors.dart';
+import 'package:garibook_test_app/core/utils/app_theme.dart';
 import 'package:intl/intl.dart';
 
 class HourlyForcast extends StatelessWidget {
@@ -45,7 +46,8 @@ class HourlyForcast extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           // gradient: AppColors.backgroundGradent
-           color: Colors.white.withValues(alpha: 0.08),
+          //  color: Colors.white.withValues(alpha: 0.08),
+          color: context.color.surface
           ),
         child: LayoutBuilder(
           builder: (context, constraints) => SingleChildScrollView(
@@ -82,8 +84,8 @@ class HourlyForcast extends StatelessWidget {
                               '${DateFormat('h a').format(item.time)}\n'
                               '${item.temp.round()}$unit',
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: Colors.black,
+                              style: TextStyle(
+                                color: context.color.primary,
                                 fontSize: 12,
                               ),
                             ),
@@ -100,11 +102,11 @@ class HourlyForcast extends StatelessWidget {
                       ],
                       isCurved: true,
                       preventCurveOverShooting: true,
-                      color: Colors.red,
+                      color: context.color.primary,
                       barWidth: 3,
                       belowBarData: BarAreaData(
                         show: true,
-                        color: Colors.brown,
+                        color: context.color.secondary,
                       ),
                     ),
                   ],
@@ -117,3 +119,4 @@ class HourlyForcast extends StatelessWidget {
     );
   }
 }
+

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:garibook_test_app/core/data/current_model.dart';
+import 'package:garibook_test_app/core/utils/app_theme.dart';
 import 'package:garibook_test_app/modules/home/providers/heading_part_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/location_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/weekly_weather_provider.dart';
@@ -15,18 +16,22 @@ class CurrentWeatherCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // final colorScheme = Theme.of(context).colorScheme;
     final locationName = ref.watch(nameLocationProvider);
-    final utcTime = ref.watch(timeProvider).value ?? DateTime.now().toUtc();
+    final time = DateTime.tryParse(
+          ref.watch(timeProvider).value?.toString() ?? '',
+        ) ??
+        DateTime.now();
     final daily = ref.watch(weeklyWeatherProvider).value?.daily;
 
-    final currentTime = utcTime.add(
+    final currentTime = time.add(
       Duration(seconds: currentWeather.utcOffsetSeconds ?? 0)
     );
 
     final todayHighTemp = daily?.temperature2mMax?.firstOrNull;
     final todayLowTemp = daily?..temperature2mMin?.firstOrNull;
-    final tempUnit = currentWeather?.currentUnits?.temperature2m;
-    final windUnit = currentWeather?.currentUnits?.windSpeed10m;
+    final tempUnit = currentWeather.currentUnits?.temperature2m;
+    final windUnit = currentWeather.currentUnits?.windSpeed10m;
 
     return Padding(
       padding: const EdgeInsets.all(12),
@@ -48,9 +53,9 @@ class CurrentWeatherCard extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.cloud, color: Colors.white, size: 40),
+               Icon(Icons.cloud, color: context.color.primary, size: 40),
               const SizedBox(width: 8),
-              Text('${currentWeather.current?.temperature2m ?? '--'}$tempUnit',style: TextStyle(fontSize: 20, color: Colors.white)),
+              Text('${currentWeather.current?.temperature2m ?? '--'}$tempUnit',style: TextStyle(fontSize: 20, color: context.color.primary)),
             ],
           ),
           Text('H: ${todayHighTemp ?? '--'}$tempUnit   L: ${todayLowTemp ?? '--'}$tempUnit',),
@@ -58,9 +63,9 @@ class CurrentWeatherCard extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.air, color: Colors.white, size: 32),
+               Icon(Icons.air, color: context.color.primary, size: 32),
               const SizedBox(width: 8),
-              Text('${currentWeather.current?.windSpeed10m ?? '--'} $windUnit', style: TextStyle(fontSize: 20, color: Colors.white),),
+              Text('${currentWeather.current?.windSpeed10m ?? '--'} $windUnit', style: TextStyle(fontSize: 20, color: context.color.primary),),
             ],
           ),
         ],
