@@ -49,13 +49,16 @@ class HomeView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final weather = ref.watch(weatherProvider);
     final l10n = AppLocalizations.of(context)!;
-    final themeMode = ref.watch(themeModeProvider);
+    final themeState = ref.watch(themeModeProvider);
+    final themeMode = themeState.themeMode;
     final isDark =
         themeMode == ThemeMode.dark ||
         (themeMode == ThemeMode.system &&
             MediaQuery.platformBrightnessOf(context) == Brightness.dark);
 
     final selectedDate = ref.watch(selectedDateProvider);
+
+    
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -96,6 +99,11 @@ class HomeView extends ConsumerWidget {
         child: weather.when(
           data: (data) {
             final weeklyWeather = ref.watch(weeklyWeatherProvider);
+            final isDay = data.current?.isDay;
+
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+  ref.read(themeModeProvider.notifier).updateWeather(isDay);
+});
 
             return RefreshIndicator(
               color: context.color.secondary,

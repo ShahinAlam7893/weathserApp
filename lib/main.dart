@@ -17,7 +17,7 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final currentMode = ref.watch(themeModeProvider);
+    final currentMode = ref.watch(themeModeProvider).themeMode;
     final locale = ref.watch(localeProvider);
 
     return MaterialApp.router(

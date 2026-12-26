@@ -19,7 +19,7 @@ class ApiClient {
         queryParameters: {
           'latitude': latitude,
           'longitude': longitude,
-          'current': 'temperature_2m,wind_speed_10m',
+          'current': 'temperature_2m,wind_speed_10m,is_day',
           'hourly': 'temperature_2m,relative_humidity_2m,wind_speed_10m',
         },
       );

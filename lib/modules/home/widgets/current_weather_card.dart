@@ -32,6 +32,7 @@ class CurrentWeatherCard extends ConsumerWidget {
     final todayLowTemp = daily?.temperature2mMin?.firstOrNull;
     final tempUnit = currentWeather.currentUnits?.temperature2m;
     final windUnit = currentWeather.currentUnits?.windSpeed10m;
+    final isDay = currentWeather.current?.isDay;
 
     return Padding(
       padding: const EdgeInsets.all(12),
@@ -46,6 +47,12 @@ class CurrentWeatherCard extends ConsumerWidget {
             textAlign: TextAlign.center,
             
           ),
+          if(isDay == 1)
+             Text("It is day time")
+          else
+             Text("It is night time"),
+          
+          
           const SizedBox(height: 4),
           Text(DateFormat('d MMMM yyyy', locale).format(currentTime),),
           Text(DateFormat.EEEE(locale).format(currentTime)),
