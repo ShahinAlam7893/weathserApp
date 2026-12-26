@@ -17,4 +17,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exploreWorld => 'Tap to explore World';
+
+  @override
+  String get multipleDayForecast => 'Multiple Day Forecast';
+
+  @override
+  String get selectDate => 'Please select dates';
+
+  @override
+  String get noData => 'No data available';
+
+  @override
+  String get dateRange => 'Select date range';
 }

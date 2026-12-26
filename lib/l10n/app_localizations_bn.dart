@@ -17,4 +17,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get exploreWorld => 'বিশ্ব ঘুরে দেখতে ট্যাপ করুন';
+
+  @override
+  String get multipleDayForecast => 'একাধিক দিনের পূর্বাভাস';
+
+  @override
+  String get selectDate => 'অনুগ্রহ করে তারিখ নির্বাচন করুন';
+
+  @override
+  String get noData => 'কোনো তথ্য উপলব্ধ নেই';
+
+  @override
+  String get dateRange => 'তারিখের পরিসীমা নির্বাচন করুন';
 }

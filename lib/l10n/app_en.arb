@@ -1,5 +1,9 @@
 {
   "hourlyUpdate": "Hourly Update",
   "weeklyUpdate": "Weekly Update",
-  "exploreWorld": "Tap to explore World"
+  "exploreWorld": "Tap to explore World",
+  "multipleDayForecast": "Multiple Day Forecast",
+  "selectDate": "Please select dates",
+  "noData": "No data available",
+  "dateRange": "Select date range"
 }

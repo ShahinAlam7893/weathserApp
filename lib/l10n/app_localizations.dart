@@ -115,6 +115,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to explore World'**
   String get exploreWorld;
+
+  /// No description provided for @multipleDayForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple Day Forecast'**
+  String get multipleDayForecast;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select dates'**
+  String get selectDate;
+
+  /// No description provided for @noData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available'**
+  String get noData;
+
+  /// No description provided for @dateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date range'**
+  String get dateRange;
 }
 
 class _AppLocalizationsDelegate

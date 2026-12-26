@@ -4,18 +4,22 @@ import 'package:garibook_test_app/core/data/current_model.dart';
 import 'package:garibook_test_app/core/utils/app_theme.dart';
 import 'package:garibook_test_app/l10n/app_localizations.dart';
 import 'package:garibook_test_app/modules/home/providers/locale_provider.dart';
+import 'package:garibook_test_app/modules/home/providers/multiple_day_update_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/theme_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/weather_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/weekly_weather_provider.dart';
 import 'package:garibook_test_app/modules/home/widgets/current_weather_card.dart';
 import 'package:garibook_test_app/modules/home/widgets/hourly_forcast.dart';
 import 'package:garibook_test_app/modules/home/widgets/map_card.dart';
+import 'package:garibook_test_app/modules/home/widgets/multiple_day_update.dart';
 import 'package:garibook_test_app/modules/home/widgets/weekly_forcast.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class HomeView extends ConsumerWidget {
   const HomeView({super.key});
+
+
 
   Widget _sectionHeader(BuildContext context, String title, IconData icon) {
     return Container(
@@ -47,10 +51,11 @@ class HomeView extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final themeMode = ref.watch(themeModeProvider);
     final isDark =
-      themeMode == ThemeMode.dark ||
-      (themeMode == ThemeMode.system &&
-        MediaQuery.platformBrightnessOf(context) == Brightness.dark);
-        
+        themeMode == ThemeMode.dark ||
+        (themeMode == ThemeMode.system &&
+            MediaQuery.platformBrightnessOf(context) == Brightness.dark);
+
+    final selectedDate = ref.watch(selectedDateProvider);
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -59,9 +64,7 @@ class HomeView extends ConsumerWidget {
           IconButton(
             icon: Text(
               ref.watch(localeProvider).languageCode.toUpperCase(),
-              style: const TextStyle(
-                fontSize: 16,
-              ),
+              style: const TextStyle(fontSize: 16),
             ),
             tooltip: 'Switch Language',
             onPressed: () {
@@ -163,7 +166,8 @@ class HomeView extends ConsumerWidget {
                   ),
 
                   const SizedBox(height: 28),
-
+                
+                MultipleDayUpdateCard(),
                   // Map
                   MapCard(
                     location: LatLng(

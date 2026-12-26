@@ -4,27 +4,24 @@ import 'package:garibook_test_app/core/data/current_model.dart';
 import 'package:garibook_test_app/core/data/weekly_weather_model.dart';
 import 'package:garibook_test_app/modules/home/widgets/weekly_forcast.dart';
 
-
 class ApiClient {
   final dio = Dio();
   final baseUrl = ApiUrls.baseUrl;
 
   Future<CurrentModel> getCurrentWeather({
     required double latitude,
-    required double longitude
+    required double longitude,
   }) async {
     try {
       final response = await dio.get(
         // '${baseUrl}forecast?latitude=23.7104&longitude=90.4074&current=temperature_2m,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m',
         '${baseUrl}forecast',
-              queryParameters:{
-        'latitude': latitude,
-        'longitude': longitude,
-        'current': 'temperature_2m,wind_speed_10m',
-        'hourly': 'temperature_2m,relative_humidity_2m,wind_speed_10m'
-
-
-      }
+        queryParameters: {
+          'latitude': latitude,
+          'longitude': longitude,
+          'current': 'temperature_2m,wind_speed_10m',
+          'hourly': 'temperature_2m,relative_humidity_2m,wind_speed_10m',
+        },
       );
 
       print("current weather : ${response.data}");
@@ -33,7 +30,6 @@ class ApiClient {
       final weather = CurrentModel.fromJson(weatherJson);
 
       return weather;
-
     } on DioException catch (e) {
       throw Exception('Weather API Error: ${e.message}');
     }
@@ -41,22 +37,20 @@ class ApiClient {
 
   Future<WeeklyWeatherModel> getWeeklyForcast({
     required double latitude,
-    required double longitude
+    required double longitude,
   }) async {
     try {
       final response = await dio.get(
         // '${baseUrl}forecast?latitude=23.7104&longitude=90.4074&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7',
+        // https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m&start_date=2026-12-26&end_date=2027-01-09
         '${baseUrl}forecast',
-              queryParameters:{
-        'latitude': latitude,
-        'longitude': longitude,
-        'daily': 'weather_code,temperature_2m_max,temperature_2m_min',
-        'timezone': 'auto',
-        'forecast_days': '7',
-
-
-
-      }
+        queryParameters: {
+          'latitude': latitude,
+          'longitude': longitude,
+          'daily': 'weather_code,temperature_2m_max,temperature_2m_min',
+          'timezone': 'auto',
+          'forecast_days': '7',
+        },
       );
       print("Weekly weather : ${response.data}");
       final Map<String, dynamic> weatherJson = response.data;
@@ -64,11 +58,42 @@ class ApiClient {
       final weeklyWeather = WeeklyWeatherModel.fromJson(weatherJson);
 
       return weeklyWeather;
-
     } on DioException catch (e) {
       throw Exception('weekly Weather API Error: ${e.message}');
     }
   }
+
+  Future<WeeklyWeatherModel> getMultipleDayUpdate({
+    required double latitude,
+    required double longitude,
+    required String startDate,
+    required String endDate,
+  }) async {
+    try {
+      final response = await dio.get(
+        // 'https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&daily=weather_code,temperature_2m_max,temperature_2m_min&start_date=2026-12-26&end_date=2027-01-09',
+        '${baseUrl}forecast/',
+        queryParameters: {
+          'latitude': latitude,
+          'longitude': longitude,
+          'daily': 'weather_code,temperature_2m_max,temperature_2m_min',
+          'timezone': 'auto',
+          'start_date': startDate,
+          'end_date': endDate,
+        }
+      );
+
+      print("selected date update response: $response");
+
+      final Map<String, dynamic> multipleDayUpdatedJson = response.data;
+
+      final multipleDayUpdated = WeeklyWeatherModel.fromJson(
+        multipleDayUpdatedJson,
+      );
+
+      return multipleDayUpdated;
+    } on DioException catch (e) {
+      throw Exception('Multiple day weather update API exception: $e');
+    } 
+  }
 }
-
-
