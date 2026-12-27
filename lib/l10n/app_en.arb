@@ -7,5 +7,7 @@
   "noData": "No data available",
   "dateRange": "Select date range",
   "searchCity": "Search city",
-  "location": "Location"
+  "location": "Location",
+  "dayTime": "It is day time",
+  "nightTime": "It is night time"
 }

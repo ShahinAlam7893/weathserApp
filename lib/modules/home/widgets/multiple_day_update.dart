@@ -1,4 +1,3 @@
-
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -12,16 +11,14 @@ import 'package:intl/intl.dart';
 class MultipleDayUpdateCard extends ConsumerWidget {
   const MultipleDayUpdateCard({super.key});
 
-  Future<void> _pickDateRange(
-    BuildContext context,
-    WidgetRef ref,
-  ) async {
+  Future<void> _pickDateRange(BuildContext context, WidgetRef ref) async {
     final currentRange = ref.read(selectedDateProvider);
+    final now = DateTime.now();
 
     final picked = await showDateRangePicker(
       context: context,
-      firstDate: DateTime(2020),
-      lastDate: DateTime(2030),
+      firstDate: now.subtract( Duration(days: 90)),
+      lastDate: now.subtract(Duration(days: 15)),
       initialDateRange: currentRange,
     );
 
@@ -65,7 +62,6 @@ class MultipleDayUpdateCard extends ConsumerWidget {
               ],
             ),
 
-        
             Row(
               children: [
                 Expanded(
@@ -73,7 +69,7 @@ class MultipleDayUpdateCard extends ConsumerWidget {
                     selectedDate == null
                         ? l10n.dateRange
                         : '${DateFormat('dd MMM yyyy', locale).format(selectedDate.start)}'
-                          ' - ${DateFormat('dd MMM yyyy', locale).format(selectedDate.end)}',
+                              ' - ${DateFormat('dd MMM yyyy', locale).format(selectedDate.end)}',
                     style: TextStyle(color: context.color.primary),
                   ),
                 ),
@@ -90,7 +86,7 @@ class MultipleDayUpdateCard extends ConsumerWidget {
             const Divider(),
 
             if (selectedDate == null)
-               Center(
+              Center(
                 child: Padding(
                   padding: EdgeInsets.all(20),
                   child: Text(l10n.selectDate),
@@ -100,12 +96,10 @@ class MultipleDayUpdateCard extends ConsumerWidget {
               weatherData.when(
                 data: (data) {
                   if (data == null || data.daily == null) {
-                    return  Center(
-                      child: Text(l10n.noData),
-                    );
+                    return Center(child: Text(l10n.noData));
                   }
 
-                  return WeeklyForcast(weeklyWeather: data,);
+                  return WeeklyForcast(weeklyWeather: data);
                 },
                 loading: () => const Center(
                   child: Padding(
@@ -113,12 +107,23 @@ class MultipleDayUpdateCard extends ConsumerWidget {
                     child: CircularProgressIndicator(),
                   ),
                 ),
-                error: (error, stackTrace) => Center(
-                  child: Text(
-                    error.toString(),
-                    style: TextStyle(color: context.color.error),
-                  ),
-                ),
+                error: (error, stackTrace) {
+                  final message = error.toString().replaceFirst(
+                    'Exception: ',
+                    '',
+                  );
+
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(
+                        message,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: context.color.error),
+                      ),
+                    ),
+                  );
+                },
               ),
           ],
         ),

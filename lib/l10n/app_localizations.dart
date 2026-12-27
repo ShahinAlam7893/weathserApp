@@ -151,6 +151,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Location'**
   String get location;
+
+  /// No description provided for @dayTime.
+  ///
+  /// In en, this message translates to:
+  /// **'It is day time'**
+  String get dayTime;
+
+  /// No description provided for @nightTime.
+  ///
+  /// In en, this message translates to:
+  /// **'It is night time'**
+  String get nightTime;
 }
 
 class _AppLocalizationsDelegate

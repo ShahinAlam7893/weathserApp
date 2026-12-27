@@ -35,4 +35,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get location => 'Location';
+
+  @override
+  String get dayTime => 'It is day time';
+
+  @override
+  String get nightTime => 'It is night time';
 }

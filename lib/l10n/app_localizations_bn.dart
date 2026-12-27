@@ -35,4 +35,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get location => 'অবস্থান';
+
+  @override
+  String get dayTime => 'এখন দিন';
+
+  @override
+  String get nightTime => 'এখন রাত';
 }

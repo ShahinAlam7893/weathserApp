@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:garibook_test_app/core/data/current_model.dart';
 import 'package:garibook_test_app/core/utils/app_theme.dart';
+import 'package:garibook_test_app/l10n/app_localizations.dart';
 import 'package:garibook_test_app/modules/home/providers/heading_part_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/location_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/weekly_weather_provider.dart';
@@ -28,6 +29,7 @@ class CurrentWeatherCard extends ConsumerWidget {
       Duration(seconds: currentWeather.utcOffsetSeconds ?? 0)
     );
     String locale = Localizations.localeOf(context).languageCode;
+    final l10n = AppLocalizations.of(context)!;
     final todayHighTemp = daily?.temperature2mMax?.firstOrNull;
     final todayLowTemp = daily?.temperature2mMin?.firstOrNull;
     final tempUnit = currentWeather.currentUnits?.temperature2m;
@@ -48,9 +50,9 @@ class CurrentWeatherCard extends ConsumerWidget {
             
           ),
           if(isDay == 1)
-             Text("It is day time")
+             Text(l10n.dayTime)
           else
-             Text("It is night time"),
+             Text(l10n.nightTime),
           
           
           const SizedBox(height: 4),

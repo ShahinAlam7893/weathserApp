@@ -86,6 +86,7 @@ class ApiClient {
 
       print("selected date update response: $response");
 
+
       final Map<String, dynamic> multipleDayUpdatedJson = response.data;
 
       final multipleDayUpdated = WeeklyWeatherModel.fromJson(
@@ -94,8 +95,18 @@ class ApiClient {
 
       return multipleDayUpdated;
     } on DioException catch (e) {
-      throw Exception('Multiple day weather update API exception: $e');
-    } 
+      final data = e.response?.data;
+      String errorMessage = 'Failed to fetch weather update';
+      if(data is Map && data['reason'] != null){
+        errorMessage = data['reason'].toString();
+      }else if(e.message != null){
+        errorMessage = e.message!;
+      }
+      throw Exception(errorMessage);
+    } catch (e) {
+      print("error: $e");
+      throw Exception('Multiple day weather update failed: $e');
+    }
   }
 
   Future<List<SavedLocation>> searchLocations(String name) async {
