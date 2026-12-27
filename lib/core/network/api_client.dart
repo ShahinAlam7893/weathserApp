@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:garibook_test_app/core/api/api_urls.dart';
 import 'package:garibook_test_app/core/data/current_model.dart';
+import 'package:garibook_test_app/core/data/saved_location.dart';
 import 'package:garibook_test_app/core/data/weekly_weather_model.dart';
-import 'package:garibook_test_app/modules/home/widgets/weekly_forcast.dart';
 
 class ApiClient {
   final dio = Dio();
@@ -21,6 +21,7 @@ class ApiClient {
           'longitude': longitude,
           'current': 'temperature_2m,wind_speed_10m,is_day',
           'hourly': 'temperature_2m,relative_humidity_2m,wind_speed_10m',
+          'timezone': 'auto'
         },
       );
 
@@ -96,4 +97,21 @@ class ApiClient {
       throw Exception('Multiple day weather update API exception: $e');
     } 
   }
+
+  Future<List<SavedLocation>> searchLocations(String name) async {
+  try {
+    final response = await dio.get(
+      'https://geocoding-api.open-meteo.com/v1/search',
+      queryParameters: {'name': name, 'count': 10},
+    );
+    print("search api call: $response");
+    final results = response.data['results'] as List? ?? [];
+    return results
+        .map((e) => SavedLocation.fromJson(e as Map<String, dynamic>))
+        .toList();
+  } on DioException catch (e) {
+    throw Exception('Location search error: ${e.message}');
+  }
+}
+
 }

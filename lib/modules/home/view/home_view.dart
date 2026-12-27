@@ -19,8 +19,6 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 class HomeView extends ConsumerWidget {
   const HomeView({super.key});
 
-
-
   Widget _sectionHeader(BuildContext context, String title, IconData icon) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -58,12 +56,14 @@ class HomeView extends ConsumerWidget {
 
     final selectedDate = ref.watch(selectedDateProvider);
 
-    
-
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         actions: [
+          IconButton(
+      icon: const Icon(Icons.location_on_outlined),
+      onPressed: () => context.pushNamed('saved_locations'),
+    ),
           IconButton(
             icon: Text(
               ref.watch(localeProvider).languageCode.toUpperCase(),
@@ -102,8 +102,8 @@ class HomeView extends ConsumerWidget {
             final isDay = data.current?.isDay;
 
             WidgetsBinding.instance.addPostFrameCallback((_) {
-  ref.read(themeModeProvider.notifier).updateWeather(isDay);
-});
+              ref.read(themeModeProvider.notifier).updateWeather(isDay);
+            });
 
             return RefreshIndicator(
               color: context.color.secondary,
@@ -174,10 +174,11 @@ class HomeView extends ConsumerWidget {
                   ),
 
                   const SizedBox(height: 28),
-                
-                MultipleDayUpdateCard(),
+
+                  MultipleDayUpdateCard(),
                   // Map
                   MapCard(
+                    key: ValueKey('${data.latitude},${data.longitude}'),
                     location: LatLng(
                       data.latitude ?? 0.0,
                       data.longitude ?? 0.0,

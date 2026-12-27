@@ -5,5 +5,7 @@
   "multipleDayForecast": "Multiple Day Forecast",
   "selectDate": "Please select dates",
   "noData": "No data available",
-  "dateRange": "Select date range"
+  "dateRange": "Select date range",
+  "searchCity": "Search city",
+  "location": "Location"
 }

@@ -29,4 +29,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dateRange => 'Select date range';
+
+  @override
+  String get searchCity => 'Search city';
+
+  @override
+  String get location => 'Location';
 }

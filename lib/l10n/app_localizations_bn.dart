@@ -29,4 +29,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get dateRange => 'তারিখের পরিসীমা নির্বাচন করুন';
+
+  @override
+  String get searchCity => 'শহর খুঁজুন';
+
+  @override
+  String get location => 'অবস্থান';
 }

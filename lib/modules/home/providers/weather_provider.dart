@@ -19,6 +19,4 @@ final weatherProvider = FutureProvider<CurrentModel>((ref) async{
     latitude: position.latitude,
     longitude: position.longitude
   );
-
-
 });

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:garibook_test_app/modules/home/view/home_view.dart';
+import 'package:garibook_test_app/modules/home/view/saved_location_view.dart';
 import 'package:garibook_test_app/modules/map/view/map_view.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,7 +19,12 @@ final GoRouter router = GoRouter(
           builder: (BuildContext context, GoRouterState state){
             return const MapView();
           }
-        )
+        ),
+        GoRoute(
+  path: '/locations',
+  name: 'saved_locations',
+  builder: (context, state) => const SavedLocationsView(),
+),
       ]
     )
   ]
