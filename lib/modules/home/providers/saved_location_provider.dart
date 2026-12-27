@@ -22,12 +22,12 @@ class SavedLocationNotifier extends Notifier<List<SavedLocation>> {
       ref.read(locationRepositoryProvider);
 
   @override
-  List<SavedLocation> build() => _repository.getSavedLocations();
+  List<SavedLocation> build() => _repository.getSavedLocation();
 
   Future<void> add(SavedLocation location) async {
     if (state.any((e) => e.id == location.id)) return;
     state = [...state, location];
-    await _repository.saveLocations(state);
+    await _repository.savedLocation(state);
   }
 
   Future<void> remove(int id) async {
@@ -38,7 +38,7 @@ class SavedLocationNotifier extends Notifier<List<SavedLocation>> {
     if (isSelected) ref.read(selectedLocationProvider.notifier).clear();
 
     state = state.where((e) => e.id != id).toList();
-    await _repository.saveLocations(state);
+    await _repository.savedLocation(state);
   }
 }
 
