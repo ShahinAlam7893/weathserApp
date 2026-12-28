@@ -53,4 +53,10 @@ abstract final class AppTheme {
 
 extension ThemeContextExt on BuildContext {
   ColorScheme get color => Theme.of(this).colorScheme;
+
+  LinearGradient get backgroundGradient {
+    return Theme.of(this).brightness == Brightness.dark
+        ? AppColors.dark.backgroundGradient
+        : AppColors.light.backgroundGradient;
+  }
 }

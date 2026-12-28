@@ -6,6 +6,7 @@ class AppColors {
     required this.primary,
     required this.secondary,
     required this.background,
+    required this.backgroundGradient,
     required this.surface,
     required this.cardColor,
     required this.textPrimary,
@@ -21,6 +22,7 @@ class AppColors {
 
   // Background colors
   final Color background;
+   final LinearGradient backgroundGradient;
   final Color surface;
   final Color cardColor;
 
@@ -39,6 +41,15 @@ class AppColors {
     secondary: Colors.blueGrey,
 
     background: Color(0xFFF8FAFC),
+     backgroundGradient: LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [
+        Color(0xFF4994B4),
+        Color(0xFF75A8BB),
+        Color(0xFFA6BDCC),
+      ],
+    ),
     surface: Colors.white,
     cardColor: Color(0xFFF1F5F9),
 
@@ -56,6 +67,15 @@ class AppColors {
     secondary: Color(0xFF8399a2),
 
     background: Color(0xFF0F172A),
+     backgroundGradient: LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [
+        Color(0xFF142C3B),
+        Color(0xFF203D4D),
+        Color(0xFF345363),
+      ],
+    ),
     surface: Color(0xFF1E293B),
     cardColor: Color(0xFF1E293B),
 

@@ -68,6 +68,8 @@ class ThemeModeNotifier extends Notifier<ThemeModeNotifierState> {
   void toggleTheme() {
     final currentMode = state.themeMode;
 
+    print("is dark form provider: $currentMode");
+
     setPreference(
       currentMode == ThemeMode.dark
           ? ThemePreference.light

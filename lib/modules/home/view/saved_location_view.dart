@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:garibook_test_app/core/data/saved_location.dart';
+import 'package:garibook_test_app/core/utils/app_theme.dart';
 import 'package:garibook_test_app/l10n/app_localizations.dart';
 import 'package:garibook_test_app/modules/home/providers/location_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/saved_location_provider.dart';
+import 'package:garibook_test_app/modules/home/widgets/no_internet_banner.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -39,32 +41,53 @@ void _open(SavedLocation? location) {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.location)),
-      body: Column(
-        children: [
-          Padding(
-            padding: EdgeInsets.all(16),
-            child: TextField(
-              controller: _controller,
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: l10n.searchCity,
-                prefixIcon: Icon(Icons.search),
-                suffixIcon: IconButton(
-                  icon: const Icon(Icons.clear),
-                  onPressed: () {
-                    _controller.clear();
-                    setState(() => _query = '');
-                  },
+      // appBar: AppBar(title: Text(l10n.location),backgroundColor: Colors.transparent,),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: context.backgroundGradient
+        ),
+        child: Column(
+          children: [
+            SafeArea(
+              bottom: false,
+              child: SizedBox(
+                height: kToolbarHeight,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    IconButton(onPressed: context.pop, icon: Icon(Icons.arrow_back_ios)),
+                    SizedBox(width: 10,),
+                    // Title(color: Colors.transparent, child: Text(l10n.location))
+                    Text(l10n.location, style: TextStyle(fontSize: 24),)
+                  ],
                 ),
               ),
-              onSubmitted: (value) => setState(() => _query = value),
             ),
-          ),
-          Expanded(
-            child: _query.isEmpty ? _savedList() : _searchResults(),
-          ),
-        ],
+            const NoInternetBanner(),
+            Padding(
+              padding: EdgeInsets.all(16),
+              child: TextField(
+                controller: _controller,
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: l10n.searchCity,
+                  prefixIcon: Icon(Icons.search),
+                  suffixIcon: IconButton(
+                    icon: const Icon(Icons.clear),
+                    onPressed: () {
+                      _controller.clear();
+                      setState(() => _query = '');
+                    },
+                  ),
+                ),
+                onSubmitted: (value) => setState(() => _query = value),
+              ),
+            ),
+            Expanded(
+              child: _query.isEmpty ? _savedList() : _searchResults(),
+            ),
+          ],
+        ),
       ),
     );
   }

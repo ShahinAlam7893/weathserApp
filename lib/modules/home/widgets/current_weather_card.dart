@@ -4,6 +4,7 @@ import 'package:garibook_test_app/core/data/current_model.dart';
 import 'package:garibook_test_app/core/utils/app_theme.dart';
 import 'package:garibook_test_app/l10n/app_localizations.dart';
 import 'package:garibook_test_app/modules/home/providers/heading_part_provider.dart';
+import 'package:garibook_test_app/modules/home/providers/locale_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/location_provider.dart';
 import 'package:garibook_test_app/modules/home/providers/weekly_weather_provider.dart';
 import 'package:intl/intl.dart';
@@ -17,7 +18,7 @@ class CurrentWeatherCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // final colorScheme = Theme.of(context).colorScheme;
+    final longCode = ref.watch(localeProvider).languageCode;
     final locationName = ref.watch(nameLocationProvider);
     final time = DateTime.tryParse(
           ref.watch(timeProvider).value?.toString() ?? '',
@@ -65,6 +66,7 @@ class CurrentWeatherCard extends ConsumerWidget {
             children: [
                Icon(Icons.cloud, color: context.color.primary, size: 40),
               const SizedBox(width: 8),
+              
               Text('${currentWeather.current?.temperature2m ?? '--'}$tempUnit',style: TextStyle(fontSize: 20, color: context.color.primary)),
             ],
           ),

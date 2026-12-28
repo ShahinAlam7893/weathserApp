@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:garibook_test_app/core/data/current_model.dart';
+import 'package:garibook_test_app/core/utils/app_colors.dart';
 import 'package:garibook_test_app/core/utils/app_theme.dart';
 import 'package:garibook_test_app/l10n/app_localizations.dart';
 import 'package:garibook_test_app/modules/home/providers/locale_provider.dart';
@@ -46,157 +47,231 @@ class HomeView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final weather = ref.watch(weatherProvider);
     final l10n = AppLocalizations.of(context)!;
-    final themeMode = ref.watch(themeModeProvider);
+    final themeState = ref.watch(themeModeProvider);
+    final themeMode = themeState.themeMode;
     final isDark =
-      themeMode == ThemeMode.dark ||
-      (themeMode == ThemeMode.system &&
-        MediaQuery.platformBrightnessOf(context) == Brightness.dark);
-        
+        themeMode == ThemeMode.dark ||
+        (themeMode == ThemeMode.system &&
+            MediaQuery.platformBrightnessOf(context) == Brightness.dark);
+
+    print("is Dark in home: $isDark");
 
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
-        actions: [
-          IconButton(
-            icon: Text(
-              ref.watch(localeProvider).languageCode.toUpperCase(),
-              style: const TextStyle(
-                fontSize: 16,
+      // backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Colors.transparent,
+      // appBar: AppBar(
+      //   backgroundColor: Colors.transparent,
+      //   actions: [
+      //     IconButton(
+      //       icon: const Icon(Icons.location_on_outlined),
+      //       onPressed: () => context.pushNamed('saved_locations'),
+      //     ),
+      //     IconButton(
+      //       icon: Text(
+      //         ref.watch(localeProvider).languageCode.toUpperCase(),
+      //         style: const TextStyle(fontSize: 16),
+      //       ),
+      //       tooltip: 'Switch Language',
+      //       onPressed: () {
+      //         final currentLocale = ref.read(localeProvider);
+
+      //         final newLocale = currentLocale.languageCode == 'en'
+      //             ? const Locale('bn')
+      //             : const Locale('en');
+
+      //         ref.read(localeProvider.notifier).state = newLocale;
+      //       },
+      //     ),
+      //     IconButton(
+      //       onPressed: () {
+      //         print("theme button pressed");
+      //         ref.read(themeModeProvider.notifier).toggleTheme();
+      //       },
+      //       icon: Icon(
+      //         isDark ? Icons.sunny : Icons.nightlight,
+      //         color: context.color.primary,
+      //       ),
+      //     ),
+      //   ],
+      // ),
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+
+        decoration: BoxDecoration(gradient: context.backgroundGradient),
+        child: Column(
+          children: [
+            SafeArea(
+              bottom: false,
+              child: SizedBox(
+                height: kToolbarHeight,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.location_on_outlined),
+                      onPressed: () => context.pushNamed('saved_locations'),
+                    ),
+
+                    IconButton(
+                      icon: Text(
+                        ref.watch(localeProvider).languageCode.toUpperCase(),
+                        style: const TextStyle(fontSize: 16),
+                      ),
+                      tooltip: 'Switch Language',
+                      onPressed: () {
+                        final currentLocale = ref.read(localeProvider);
+
+                        final newLocale = currentLocale.languageCode == 'en'
+                            ? const Locale('bn')
+                            : const Locale('en');
+
+                        ref.read(localeProvider.notifier).state = newLocale;
+                      },
+                    ),
+
+                    IconButton(
+                      onPressed: () {
+                        print("theme button pressed");
+                        ref.read(themeModeProvider.notifier).toggleTheme();
+                        print("is Dark in home: $isDark");
+                      },
+                      icon: Icon(
+                        isDark ? Icons.sunny : Icons.nightlight,
+                        color: context.color.primary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            tooltip: 'Switch Language',
-            onPressed: () {
-              final currentLocale = ref.read(localeProvider);
+            const NoInternetBanner(),
+            Expanded(
+              // width: double.infinity,
+              // height: double.infinity,
+              child: weather.when(
+                data: (data) {
+                  final weeklyWeather = ref.watch(weeklyWeatherProvider);
 
-              final newLocale = currentLocale.languageCode == 'en'
-                  ? const Locale('bn')
-                  : const Locale('en');
+                  return RefreshIndicator(
+                    color: context.color.secondary,
+                    backgroundColor: context.color.surface,
+                    onRefresh: () async {
+                      ref.invalidate(weatherProvider);
+                      ref.invalidate(weeklyWeatherProvider);
+                      try {
+                        await Future.wait([
+                          ref.read(weatherProvider.future),
+                          ref.read(weeklyWeatherProvider.future),
+                        ]);
+                      } catch (_) {}
+                    },
+                    child: RepaintBoundary(
+                      child: CustomScrollView(
+                        slivers: [
+                          SliverPadding(
+                            padding: const EdgeInsets.all(10),
+                            sliver: SliverList(
+                              delegate: SliverChildListDelegate([
+                                Center(
+                                  child: CurrentWeatherCard(
+                                    currentWeather: data,
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
 
-              ref.read(localeProvider.notifier).state = newLocale;
-            },
-          ),
-          IconButton(
-            onPressed: () {
-              print("theme button pressed");
-              ref.read(themeModeProvider.notifier).toggleTheme();
-            },
-            icon: Icon(
-              isDark ? Icons.sunny : Icons.nightlight,
-              color: context.color.primary,
-            ),
-          ),
-        ],
-      ),
-
-      body: Column(
-        children: [
-          const NoInternetBanner(),
-          Expanded(
-            // width: double.infinity,
-            // height: double.infinity,
-            child: weather.when(
-              data: (data) {
-                final weeklyWeather = ref.watch(weeklyWeatherProvider);
-          
-                return RefreshIndicator(
-                  color: context.color.secondary,
-                  backgroundColor: context.color.surface,
-                  onRefresh: () async {
-                    ref.invalidate(weatherProvider);
-                    ref.invalidate(weeklyWeatherProvider);
-          
-                    try {
-                      await ref.read(weatherProvider.future);
-                      await ref.read(weeklyWeatherProvider.future);
-                    } catch (_) {}
-                  },
-                  child: ListView(
-                    padding: const EdgeInsets.all(20),
-                    children: [
-          
-                      Center(
-                        child: SafeArea(
-                          child: CurrentWeatherCard(currentWeather: data),
-                        ),
-                      ),
-          
-                      const SizedBox(height: 28),
-          
-                      // Hourly Forecast
-                      _sectionHeader(
-                        context,
-                        l10n.hourlyUpdate,
-                        Icons.access_time_rounded,
-                      ),
-          
-                      const SizedBox(height: 12),
-          
-                      HourlyForcast(current: data),
-          
-                      const SizedBox(height: 28),
-          
-                      // Weekly Forecast
-                      _sectionHeader(
-                        context,
-                        l10n.weeklyUpdate,
-                        Icons.calendar_month_rounded,
-                      ),
-          
-                      const SizedBox(height: 12),
-          
-                      weeklyWeather.when(
-                        data: (weeklyData) {
-                          return WeeklyForcast(weeklyWeather: weeklyData);
-                        },
-                        error: (error, stackTrace) {
-                          return Center(
-                            child: Text(
-                              error.toString(),
-                              style: TextStyle(color: context.color.error),
+                                _sectionHeader(
+                                  context,
+                                  l10n.hourlyUpdate,
+                                  Icons.access_time_rounded,
+                                ),
+                                const SizedBox(height: 12),
+                                HourlyForcast(current: data),
+                                const SizedBox(height: 28),
+                                _sectionHeader(
+                                  context,
+                                  l10n.weeklyUpdate,
+                                  Icons.calendar_month_rounded,
+                                ),
+                                const SizedBox(height: 12),
+                              ]),
                             ),
-                          );
-                        },
-                        loading: () {
-                          return Center(
-                            child: CircularProgressIndicator(
-                              color: context.color.secondary,
+                          ),
+
+                          Consumer(
+                            builder: (context, ref, _) {
+                              final weeklyWeather = ref.watch(
+                                weeklyWeatherProvider,
+                              );
+                              return weeklyWeather.when(
+                                data: (weeklyData) => SliverPadding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                  ),
+                                  sliver: SliverToBoxAdapter(
+                                    child: WeeklyForcast(
+                                      weeklyWeather: weeklyData,
+                                    ),
+                                  ),
+                                ),
+                                error: (error, _) => SliverToBoxAdapter(
+                                  child: Center(
+                                    child: Text(
+                                      error.toString(),
+                                      style: TextStyle(
+                                        color: context.color.error,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                loading: () => SliverToBoxAdapter(
+                                  child: Center(
+                                    child: CircularProgressIndicator(
+                                      color: context.color.secondary,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(10, 28, 10, 80),
+                            sliver: SliverToBoxAdapter(
+                              child: RepaintBoundary(
+                                child: MapCard(
+                                  location: LatLng(
+                                    data.latitude ?? 0.0,
+                                    data.longitude ?? 0.0,
+                                  ),
+                                  title: '',
+                                ),
+                              ),
                             ),
-                          );
-                        },
+                          ),
+                        ],
                       ),
-          
-                      const SizedBox(height: 28),
-          
-                      // Map
-                      MapCard(
-                        location: LatLng(
-                          data.latitude ?? 0.0,
-                          data.longitude ?? 0.0,
-                        ),
-                        title: '',
-                      ),
-          
-                      const SizedBox(height: 20),
-                    ],
-                  ),
-                );
-              },
-              error: (error, stackTrace) {
-                return Center(
-                  child: Text(
-                    error.toString(),
-                    style: TextStyle(color: context.color.error),
-                  ),
-                );
-              },
-              loading: () {
-                return Center(
-                  child: CircularProgressIndicator(color: context.color.secondary),
-                );
-              },
+                    ),
+                  );
+                },
+                error: (error, stackTrace) {
+                  return Center(
+                    child: Text(
+                      error.toString(),
+                      style: TextStyle(color: context.color.error),
+                    ),
+                  );
+                },
+                loading: () {
+                  return Center(
+                    child: CircularProgressIndicator(
+                      color: context.color.secondary,
+                    ),
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
 
       // floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
